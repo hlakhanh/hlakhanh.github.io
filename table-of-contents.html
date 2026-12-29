@@ -2,7 +2,9 @@
 layout: page
 title: Table of Contents
 ---
-{% assign pages = site.pages | where_exp: "page", "page.path contains '.md' or page.path contains '.html'" | sort: "url" %}
+{% assign markdown_pages = site.pages | where_exp: "page", "page.path contains '.md'" %}
+{% assign html_pages = site.pages | where_exp: "page", "page.path contains '.html'" %}
+{% assign pages = markdown_pages | concat: html_pages | sort: "url" %}
 
 <div id="toc"></div>
 <script>
