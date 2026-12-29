@@ -1,0 +1,105 @@
+---
+layout: page
+title: Table of Contents
+---
+{% assign pages = site.pages | where_exp: "page", "page.path contains '.md' or page.path contains '.html'" | sort: "url" %}
+
+<div id="toc"></div>
+<script>
+  const all_pages = [
+    {% for page in pages %}
+      {
+        title: {{ page.title | jsonify }},
+        url: {{ page.url | relative_url | jsonify }},
+        toc: {{ page.toc | default: 1 | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+
+  function unSkewer(text) {
+    return text.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+  }
+
+  function normalizeURL(url) {
+    return url.replace(/\.(md|html)$/i, "").replace(/\/+$/, "").toLowerCase();
+  }
+
+  function buildTOC(pages) {
+    const root = {
+      title: "Contents",
+      children: []
+    };
+    const nodes = new Map([["/", root]]);
+    const depth = url => url.length - url.replaceAll('/', '').length;
+    const sorted = [...pages]
+      .filter(p => p.toc != 0)
+      .sort((a, b) => {
+        return depth(a.url) - depth(b.url) || a.toc - b.toc;
+      });
+
+    for (const page of sorted) {
+      const parts = normalizeURL(page.url).split("/").filter(Boolean);
+      let parent = root;
+      let path = "";
+      for (let i = 0; i < parts.length; i++) {
+        path += "/" + parts[i];
+        let node = nodes.get(path);
+        let nodeTitle = unSkewer(parts[i]);
+        if (i === parts.length - 1 && page.title) {
+          nodeTitle = page.title;
+        }
+        if (!node) {
+          node = {
+            title: nodeTitle,
+            url: null,
+            children: []
+          };
+
+          nodes.set(path, node);
+          parent.children.push(node);
+        }
+
+        if (i === parts.length - 1) {
+          if (page.title) {
+            node.title = page.title;
+          }
+          node.title = nodeTitle;
+          node.url = page.url;
+        }
+
+        parent = node;
+      }
+    }
+    return root;
+  }
+  function renderTOC(node, level = 0) {
+    const ul = document.createElement("ul");
+    ul.className = "toc-list";
+
+    for (const child of node.children) {
+      const li = document.createElement("li");
+      li.className = `toc-item toc-level-${level}`;
+
+      if (child.url) {
+        const a = document.createElement("a");
+        a.href = child.url;
+        a.textContent = child.title;
+        li.appendChild(a);
+      } else {
+        const span = document.createElement("span");
+        span.textContent = child.title;
+        li.appendChild(span);
+      }
+
+      if (child.children.length > 0) {
+        li.appendChild(renderTOC(child, level + 1));
+      }
+
+      ul.appendChild(li);
+    }
+
+    return ul;
+  }
+  toc = buildTOC(all_pages);
+  document.querySelector("#toc").appendChild(renderTOC(toc));
+</script>

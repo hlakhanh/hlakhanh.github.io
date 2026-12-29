@@ -1,0 +1,10 @@
+---
+layout: page
+title: About
+---
+Hello
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+<div>
+When \(a \ne 0\), there are two solutions to \(ax^2 + bx + c = 0\) and they are
+$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
+</div>
