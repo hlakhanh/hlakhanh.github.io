@@ -1,8 +1,6 @@
-@use "sass:color";
-
 $asset_url: null !default;
 $brand-color:         #fede00;
-$highlight:           color.adjust($brand-color, $lightness: 35%, $space: hsl);
+$highlight:           adjust-color($brand-color, $lightness: 35%);
 $text-color:          #0b0404;
 $muted-text-color:    #64644B;
 $font-family:         "EB Garamond", Garamond, "Times New Roman", serif;

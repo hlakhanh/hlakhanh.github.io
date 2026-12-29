@@ -3,17 +3,17 @@
 
 @charset "utf-8";
 
-@use "variables" as * with (
-  $asset_url: '{{ '/assets' | relative_url }}'
-);
-@use "reset";
-@use "syntax-highlighting";
-@use "mixins";
-@use "font";
-@use "base";
-@use "masthead";
-@use "menu";
-@use "post-list";
-@use "article";
-@use "footnotes";
-@use "search";
+$asset_url: '{{ '/assets' | relative_url }}';
+
+@import "variables";
+@import "reset";
+@import "syntax-highlighting";
+@import "mixins";
+@import "font";
+@import "base";
+@import "masthead";
+@import "menu";
+@import "post-list";
+@import "article";
+@import "footnotes";
+@import "search";
