@@ -1,4 +1,9 @@
-
+---
+layout: page
+---
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<div>
+{% raw %}
 Định thức: \(\det: K^{n\times n} \to K\)
 $$
 \begin{cases}
@@ -75,3 +80,6 @@ $$
 $$
 
 Let \(n\) be an odd positive integer and let \(A\) and \(B\) be complex \(n\times n\) matrices such that \(A\), \(B\), \(A-B\) are all invertible and \((A-B)^{-1} = A^{-1} - B^{-1}\). Prove that \(\det A\det B = -(\det(A-B))^2\).
+
+{% endraw %}
+</div>
