@@ -1,0 +1,30 @@
+{%- if page.lang == "vn" -%}
+  {%- assign alternate_lang = "en" -%}
+{%- elsif page.lang == "de" -%}
+  {%- assign alternate_lang = "en" -%}
+{%- else -%}
+  {%- assign alternate_lang = "vn" -%}
+{%- endif -%}
+
+{%- assign alternate_url = nil -%}
+{%- assign alternate_label = "Vietnamese" -%}
+{%- if alternate_lang == "en" -%}
+  {%- assign alternate_label = "English" -%}
+{%- endif -%}
+
+{%- for entry in site.data.contents -%}
+  {%- assign entry_data = entry[1]._data -%}
+  {%- assign english_url = entry_data.url -%}
+  {%- assign localized_url = entry_data.vn.url -%}
+  {%- assign vietnamese_page_url = "/vn" | append: localized_url -%}
+
+  {%- if alternate_lang == "en" and page.url == vietnamese_page_url -%}
+    {%- assign alternate_url = english_url -%}
+  {%- elsif alternate_lang == "vn" and page.url == english_url -%}
+    {%- assign alternate_url = vietnamese_page_url -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if alternate_url -%}
+  <p><a href="{{ alternate_url | relative_url }}">{{ alternate_label }} version</a></p>
+{%- endif -%}

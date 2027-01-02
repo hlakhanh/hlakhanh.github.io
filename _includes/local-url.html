@@ -1,0 +1,28 @@
+{%- assign parts = include.src | remove_first: "." | split: "." -%}
+{%- assign contents = site.data.contents -%}
+{%- assign url = "" -%}
+{%- assign target_page = site.pages | where: "url", cur_url | first -%}
+{%- assign title_default = parts | last | replace: "-", " " | replace: "_", " " | capitalize -%}
+{%- assign title = include.title | default: target_page.short_title | default: target_page.title | default: title_default -%}
+{%- for part in parts -%}
+  {%- assign contents = contents[part] -%}
+
+  {%- include localize.html src=contents._data key="url" -%}
+  {%- if dat_ret -%}
+    {%- assign segment = dat_ret -%}
+    {%- if segment and segment != "" -%}
+      {%- assign url = url | append: segment -%}
+    {%- endif -%}
+  
+  {%- else -%}
+    {%- assign url = nil -%}
+    {%- break -%}
+  
+  {%- endif -%}
+
+
+{%- endfor -%}
+
+{%- if page.lang == "vn" or page.lang == "de" -%}
+  {%- assign url = "/" | append: page.lang | append: url -%}
+{%- endif -%}

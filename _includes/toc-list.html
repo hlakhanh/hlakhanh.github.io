@@ -1,0 +1,29 @@
+
+<ul class="toc-list">
+  {%- for item in include.items -%}
+    {%- assign key = item[0] -%}
+    {%- assign value = item[1] -%}
+
+    {%- unless key == "_data" -%}
+
+      {%- assign page_space = include.base_space | append: "." | append: key -%}
+      {%- include local-url.html src=page_space -%}
+      
+      <li class="toc-list-item">
+        <div class="toc-list-item-heading">
+          <div class="toc-list-title">{{ title }}</div>
+          {% if url %}
+          <a class="toc-list-link" href="{{ url }}">
+            {{url}}
+          </a>
+          {% endif %}
+        </div>
+
+        {%- if value.size > 1 -%}
+          {%- include toc-list.html items=value base_space=page_space -%}
+        {%- endif -%}
+      </li>
+
+    {%- endunless -%}
+  {%- endfor -%}
+</ul>

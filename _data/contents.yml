@@ -1,0 +1,41 @@
+
+home:
+  _data:
+    url: /home
+    vn: {url: /trang-chu}
+
+about:
+  _data:
+    url: /about
+    vn: {url: /thong-tin}
+
+content:
+  _data:
+    url: /table-of-contents
+    vn: {url: /muc-luc} # automatically add /vn before any vietnamese content
+
+blog:
+  _data:
+    url: /blog
+    vn: {url: /blog}
+
+learn:
+  _data:
+    url: /learn
+    vn: {url: /hoc}
+  calculus:
+    _data:
+      url: /calculus
+      vn: {url: /giai-tich} # vn/hoc/giai-tich
+    derivative:
+      _data:
+        url: /derivative
+        vn: {url: /dao-ham}
+  algebra:
+    _data:
+      url: #/algebra
+      vn: {url: /dai-so}
+    set-theory:
+      _data:
+        url: #/set-theory
+        vn: {url: /ly-thuyet-tap}

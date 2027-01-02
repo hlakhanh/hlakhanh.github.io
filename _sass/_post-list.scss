@@ -34,7 +34,7 @@
   }
 }
 
-.post-link__heading {
+.post-link-heading {
   display: block;
   margin-right: 4em;
   @media (min-width: $on-tablet) {
@@ -47,7 +47,7 @@
   }
 }
 
-.post-link__title + .post-link__excerpt {
+.post-link-title + .post-link-excerpt {
   opacity: .6;
 }
 

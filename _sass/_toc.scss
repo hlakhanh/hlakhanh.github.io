@@ -1,0 +1,86 @@
+.toc-list-item {
+  display: grid;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: .75em 0;
+  border-bottom: 1px solid rgba($text-color, .16);
+}
+
+.post .toc-list-item {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.toc-list-item-heading {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(8em, 14em);
+  align-items: baseline;
+  gap: 1em;
+}
+
+.toc-list-title {
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.toc-list-link {
+  width: fit-content;
+  max-width: 14em;
+  overflow: hidden;
+  color: $muted-text-color;
+  font-size: .72em;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: right;
+  justify-self: end;
+  transition: color .125s ease-in-out;
+
+  &:hover,
+  &:focus {
+    color: $text-color;
+  }
+}
+
+.toc-list .toc-list {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(8em, 14em);
+  margin: .5em 0 0 0.75em;
+  padding-left: 0.75em;
+  border-left: 2px solid rgba($text-color, .14);
+}
+
+.toc-list .toc-list .toc-list-item {
+  padding: .55em 0;
+  border-bottom: 0;
+}
+
+.toc-list .toc-list .toc-list-title {
+  font-size: .95em;
+  font-weight: 400;
+}
+
+@media (max-width: $on-bigphone) {
+  .toc-list {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-list-item,
+  .toc-list-item-heading,
+  .toc-list .toc-list {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-list-item-heading {
+    gap: .25em;
+  }
+
+  .toc-list-link {
+    width: fit-content;
+    max-width: 100%;
+    text-align: left;
+  }
+}

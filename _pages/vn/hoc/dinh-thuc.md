@@ -1,10 +1,10 @@
 ---
-layout: page
+title: Định thức
 ---
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
-<div>
 {% raw %}
-Định thức: \(\det: K^{n\times n} \to K\)
+
+Định thức là hàm đa tuyến tính : $$\det: K^{n\times n} \to K$$
+
 $$
 \begin{cases}
 \det (...,\overbrace{a+b}^{i},...) = \det (...,\overbrace{a}^{i},...) + \det (...,\overbrace{b}^{i},...) \\
@@ -37,7 +37,7 @@ b+a & -2b & b+c \\
 c+a & c+b & -2c  \\
 \end{vmatrix}
 $$
-VD 3: [Aops](https://artofproblemsolving.com/community/q1h3837821p38223594) Let \(M_n\) be the \(n\times n\) matrix with all \(1\)'s along the main diagonal, directly above the main diagonal and directly below the main diagonal and \(0\)'s everywhere else. For example,
+VD 3: [Aops](https://artofproblemsolving.com/community/q1h3837821p38223594) Let $$M_n$$ be the $$n\times n$$ matrix with all $$1$$'s along the main diagonal, directly above the main diagonal and directly below the main diagonal and $$0$$'s everywhere else. For example,
 $$
 M_3=
 \begin{pmatrix}
@@ -54,7 +54,7 @@ M_4=
 0&0&1&1
 \end{pmatrix}.
 $$
-Find \(\det M_n\).
+Find $$\det M_n$$.
 
 
 Chứng minh sự tồn tại của định thức:
@@ -79,7 +79,6 @@ $$
 \det (A) \det (B) = \det (AB)
 $$
 
-Let \(n\) be an odd positive integer and let \(A\) and \(B\) be complex \(n\times n\) matrices such that \(A\), \(B\), \(A-B\) are all invertible and \((A-B)^{-1} = A^{-1} - B^{-1}\). Prove that \(\det A\det B = -(\det(A-B))^2\).
+Let $$n$$ be an odd positive integer and let $$A$$ and $$B$$ be complex $$n\times n$$ matrices such that $$A$$, $$B$$, $$A-B$$ are all invertible and $$(A-B)^{-1} = A^{-1} - B^{-1}$$. Prove that $$\det A\det B = -(\det(A-B))^2$$.
 
 {% endraw %}
-</div>

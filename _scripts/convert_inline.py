@@ -45,7 +45,7 @@ def convert_math(text):
 
     return text
 
-if __name__ == "__main__":
+if -name- == "-main-":
     parser = argparse.ArgumentParser(
         description="Convert single-dollar math ($...$) to inline LaTeX math (\\(...\\))."
     )

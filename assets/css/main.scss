@@ -5,11 +5,11 @@
 
 $asset_url: '{{ '/assets' | relative_url }}';
 
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap');
 @import "variables";
 @import "reset";
 @import "syntax-highlighting";
 @import "mixins";
-@import "font";
 @import "base";
 @import "masthead";
 @import "menu";
@@ -17,3 +17,4 @@ $asset_url: '{{ '/assets' | relative_url }}';
 @import "article";
 @import "footnotes";
 @import "search";
+@import "toc";

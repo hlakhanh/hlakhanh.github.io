@@ -1,0 +1,5 @@
+{%- if page.lang == "de" or page.lang == "vn" -%}
+{%- assign dat_ret = include.src[page.lang][include.key] -%}
+{%- else -%}
+{%- assign dat_ret = include.src[include.key] -%}
+{%- endif -%}
